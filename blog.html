@@ -1,13 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Kevin Townsend</title>
+<meta name="description" content="Kevin Townsend's blog about FPGAs, hardware design and other things.">
+<link rel="canonical" href="https://krtownsend.com/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog | Kevin Townsend">
+<meta property="og:description" content="Kevin Townsend's blog about FPGAs, hardware design and other things.">
+<meta property="og:url" content="https://krtownsend.com/blog.html">
+<meta property="og:image" content="https://krtownsend.com/mpm_writing_is_hard.png">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
 <header>
-        <h1>Kevin Townsend</h1>
-        <h2>Computing and Other Things</h2>
-<nav><a href="/">Home</a> <a href="/blog.html">blog</a></nav>
-    </header>
+<h1>Kevin Townsend</h1>
+<p class="lead">Computing and Other Things</p>
+<nav><a href="/">Home</a> <a href="/blog.html" aria-current="page">Blog</a></nav>
+</header>
 
-<div id="content">
+<main>
     <article id="xor-trick">
     <h2>The XOR trick: giving an FPGA block RAM more than two ports</h2>
     <p>
@@ -23,7 +36,7 @@
     The answer I love is XOR. Each writer gets its own bank and stores its value XORed with what the other writers' banks hold. Writer 0 stores A. Writer 1 wants to write C, so it stores C &oplus; A. A reader XORs the banks together: A &oplus; (C &oplus; A) = C. The old value cancels itself out, with no table needed. (The catch: it takes even more copies of the data.)
     </p>
     <p>
-    <a href="https://krtownsend.com/multi-port-memories/"><img src="mpm_writing_is_hard.png" width="600" style="max-width:100%" alt="Four ways for a reader to find the newest value after two writers write the same address: banking, multi-pumping, a live value table and XOR."/></a>
+    <a href="https://krtownsend.com/multi-port-memories/"><img src="mpm_writing_is_hard.png" width="600" alt="Four ways for a reader to find the newest value after two writers write the same address: banking, multi-pumping, a live value table and XOR."/></a>
     </p>
     <p>
     Both tricks come from Charles Eric LaForest and Greg Steffan's work at the University of Toronto, and my <a href="https://doi.org/10.1145/3748173.3779548" target="_blank">FPGA '26 paper</a> extended the XOR version to ports that can both read and write. Writing a guide to all of this taught me something too. I hadn't thought about mixing read-only, write-only and read-write ports in one LVT memory until I built the guide's cost calculator. Then I found that Abdelhadi and Lemieux had already done it in 2016.
@@ -65,7 +78,7 @@
     </article>
     <article id="29052014">
     <h2>Three Minute Thesis</h2>
-    <iframe style="float:left" src="https://player.vimeo.com/video/92246561" width="500" height="281" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+    <iframe src="https://player.vimeo.com/video/92246561" width="640" height="360" title="Kevin Townsend's Three Minute Thesis talk" allowfullscreen></iframe>
     <p>
     On April 4th 2014 I presented a 3 Minute Thesis at the first ISU GPSS 2014 Graduate And Professional Student Research Conference. You may have heard about the competition. It started at the University of Queensland and spread to other Universities. You can read more about it at <a target="_blank" href="http://threeminutethesis.org/">threeminutethesis.org</a>. PhD Comics also had a <a target="_blank" href="http://www.phdcomics.com/tv/2.minute.thesis.php">2 Minute Thesis Contest</a>. The rules of the competition are that you only have 3 minutes to talk (obviously) and you can have one static slide.</p>
     <p>
@@ -84,8 +97,8 @@
     </footer>
     </article>
     <article>
-    <img src="fake_wall.jpg" width="300px" style="float:right" alt="The fake wall covering Dr. Zambreno's office door"/>
     <h2>April Fool's Day</h2>
+    <img class="right" src="fake_wall.jpg" width="300" height="400" alt="The fake wall covering Dr. Zambreno's office door"/>
     <p>
     Last week I played prank on my professor. I created a fake conference: the High Performance Reconfigurable Computing conference (HPRC) and pretended to submit a paper to it. The message my advisor got was as follows:
     <blockquote>
@@ -167,8 +180,8 @@
     </article>
 
     <article>
-        <img src="rochester.gif" style="float:left" alt="Chess position after 25. Rxf6"/>
     <h2>Rochester Chess Tournament</h2>
+    <img class="left" src="rochester.gif" width="288" height="288" alt="Chess position after 25. Rxf6"/>
     <p>
     I recently played in a chess tournament in Rochester. The following was probably my most interesting game:
     1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. f3 e5 7. Nb3 Be6 8. Nd5 Nxd5 9. exd5 Bf5 10. Bd3 Qf6 11. O-O Bxd3 12. Qxd3 Qg6 13. Qc4 Qf5 14. Na5 b5 15. Qc7 Qd7 16. Qc3 Be7 17. f4 Bf6 18. Qf3 O-O 19. c3 Qc7 20. Nb3 Nd7 21. Be3 exf4 22. Bxf4 Ne5 23. Qh3 Ng6 24. Bd2 Rfe8 25. Rxf6 gxf6 26. Nd4 Qc8 27. Nf5 Re5 28. Nh6+ Kg7 29. Qf3 Qc5+ 30. Kh1 Qxd5 31. Qf2 Rae8 32. Rf1 R8e6 33. Ng4 Re2 34. Bh6+ Kh8 35. Qg3 Qf5 36. Kg1 Qe4 37. h4 Re1
@@ -191,8 +204,8 @@ The most interesting part of the project was designing the Intermediator. The In
     I want to share the paper that is being presented at MEMOCODE 2012: "<a href="https://doi.org/10.1109/MEMCOD.2012.6292304">Shepard: a fast exact match short read aligner</a>." The two major contributors to the paper are Chad Nelson and I. Shepard is a 100 base-par DNA aligner. It is the fastest exact matching implementation to date. Of course you need a $50,000 HC-1 machine to run it. It also needs 32 or 64GB of ram because it has 24GB hash table it has to look up matches on.<br/>
     <br/>
     Chad Nelson came up with the idea of using a hash table and the idea behind getting it to work. He also wrote the code to create the&nbsp;hash table. I wrote the alignment architecture and software. This was mostly hash table look ups. This was the program that took less than 1 second to run and process ~300 million reads.<br/>
-    <span style="background-color: white;"><br/></span>
-    <span style="background-color: white;">What is interesting is that this platform is the fastest platform for hash tables with small entries (less than 64 bytes). Most ram memory systems use cache lines that are about 64 bytes long. The HC-1 we have has specially designed SG-DIMMs designed for accessing any set of 8 bytes. So with a hash table with 8-byte entries this system will win. There are several times the system wont be able to win. For example, if the hash table can fit on the on board cache of the processor (~4MB) then RAM access is no longer a bottleneck.</span><br/>
+    <span><br/></span>
+    <span>What is interesting is that this platform is the fastest platform for hash tables with small entries (less than 64 bytes). Most ram memory systems use cache lines that are about 64 bytes long. The HC-1 we have has specially designed SG-DIMMs designed for accessing any set of 8 bytes. So with a hash table with 8-byte entries this system will win. There are several times the system wont be able to win. For example, if the hash table can fit on the on board cache of the processor (~4MB) then RAM access is no longer a bottleneck.</span><br/>
     <br/>
     Another reason we were able to be this fast is the fact we wrote the hardware (Verilog). Our algorithm requires getting data off chip and processing it. In CPU architectures this is a cache miss and then a dependency on that cache miss. So our code looked like:<br/>
     <br/>
@@ -216,8 +229,8 @@ This week, I have worked on the Flow Map Algorithm by Cong and Ding in "Practica
 Next week, I hope to work on learning the hMetis algorithm, and hopefully continue to post on this blog weekly.</div>
     </article>
     <article>
-        <img width="150px" height="200px" src="MHScreen.png" style="float:right" alt="Master Habit welcome screen"/>
         <h2>Master Habit</h2>
+        <img class="right" src="MHScreen.png" width="171" height="220" alt="Master Habit welcome screen"/>
         <p>Master Habit is a recurring timer written in Java and runs on any phone that supports the MIDP 2.0 profile like most Nokia and Symbian phones.  I was unable to find an adequate program to do this, so I made my own.  I use it to <a href="http://www.ludism.org/mentat/MindPerformanceHacks_2fBuildAnExoself" target="_blank">"build an Exoself"</a> described in Ron Hale-Evans' book "Mind Performance Hacks".  The code can be downloaded <a href="MasterHabit.zip">here</a>, and just the jar and jad files <a href="MasterHabitDist.zip">here</a>.</p>
     </article>
     <article>
@@ -232,7 +245,7 @@ Next week, I hope to work on learning the hMetis algorithm, and hopefully contin
         I use very few tricks in my code (no pipeline).  I do not have an exhaustive test of all of the instructions due to time, so I am sure there are a few instructions with errors.  The architecture uses a bus to transport data, however that was a pretty bad choice because the synthesizer changed all of my tri-state buffers into muxes so I have really bad timing.  I use some tricks to get the direct and indirect data from the ram on the first cycle of an instruction (fetch cycle).
         <a href="8051.zip">My 8051 code</a>
     </article>
-</div>
+</main>
 
 </body>
 </html>
